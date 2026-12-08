@@ -10,6 +10,7 @@ import {
 } from './storage.js';
 import { DEMO_TOPICS } from './data.js';
 import { createTopic, voteOnTopic, closeTopic, archiveTopic } from './topics.js';
+import { downloadCsv } from './export.js';
 import {
   renderTopics,
   focusTopic,
@@ -112,6 +113,12 @@ function handleListClick(event) {
   }
 }
 
+// Export : télécharge tous les sujets avec leurs votes, au format CSV
+function handleExport() {
+  downloadCsv(topics);
+  setStatus('Export CSV téléchargé.');
+}
+
 function handleOrganizerToggle(event) {
   organizer = event.target.checked;
   setOrganizer(organizer);
@@ -139,6 +146,7 @@ function init() {
   organizer = isOrganizer();
   setOrganizerChecked(organizer);
 
+  document.getElementById('export-csv').addEventListener('click', handleExport);
   document.getElementById('open-proposal').addEventListener('click', openProposalDialog);
   document.getElementById('close-proposal').addEventListener('click', closeProposalDialog);
   document.getElementById('form-proposal').addEventListener('submit', handleProposal);
