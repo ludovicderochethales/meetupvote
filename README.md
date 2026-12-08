@@ -91,6 +91,8 @@ Une fois l'installation terminée, dans VS Code :
 
 Le fichier `.github/copilot-instructions.md` est lu automatiquement par Copilot à chaque demande : il fixe la langue, la stack et les règles du projet. Ouvrez-le, c'est un bon exemple de « contexte partagé ».
 
+Le fichier `.github/instructions/cadrage-atelier.instructions.md` **cadre l'agent** : il ne réalise que l'étape demandée, ne travaille qu'à partir des fichiers cités dans le prompt, et ne lit pas ce guide ni les fichiers des exercices suivants. Sans lui, l'agent a tendance à explorer tout le dépôt et à prendre de l'avance, par exemple en codant l'export CSV de l'exercice 4 dès l'exercice 1. Essayez de le désactiver pour voir la différence : c'est une bonne leçon sur l'importance du cadrage.
+
 ### Lancer les exercices
 
 Chaque prompt existe en deux formes :
@@ -153,7 +155,7 @@ Développe les stories « Must » de #file:docs/backlog.md.
   sans framework ni dépendance, données en localStorage.
 - Design moderne, responsive et accessible (WCAG AA).
 - Ajoute 8 sujets de démo réalistes autour de l'IA.
-- Un README explique comment lancer l'appli.
+- docs/lancer-appli.md explique comment lancer l'appli.
 
 Présente d'abord ton plan, puis implémente,
 puis lance le serveur local avec npm start et donne-moi l'URL.
@@ -278,6 +280,8 @@ Refaites un de ces exercices sur **un vrai sujet de votre travail**, en 30 minut
 │   └── issue-export-csv.md          issue de l'exercice 4
 ├── .github/
 │   ├── copilot-instructions.md      consignes lues par Copilot à chaque demande
+│   ├── instructions/
+│   │   └── cadrage-atelier.instructions.md   cadrage : une étape à la fois
 │   └── prompts/                     les prompts des exercices (/1-backlog, …)
 ├── .vscode/
 │   ├── mcp.json                     serveurs MCP Playwright et GitHub
