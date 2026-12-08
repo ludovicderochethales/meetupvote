@@ -32,7 +32,58 @@ npx playwright install chromium
 code .
 ```
 
-Puis, dans VS Code :
+### Erreur de certificat SSL derrière un proxy d'entreprise
+
+Si `npm install` ou `npx playwright install` échoue avec une erreur comme `SELF_SIGNED_CERT_IN_CHAIN`, `UNABLE_TO_GET_ISSUER_CERT_LOCALLY` ou `unable to verify the first certificate`, c'est en général le proxy de l'entreprise qui inspecte le trafic.
+
+**Solution recommandée : indiquer le certificat de l'entreprise.** Demandez le fichier `.pem` du certificat racine à votre équipe IT, puis :
+
+```bash
+npm config set cafile "C:\chemin\vers\certificat-entreprise.pem"
+```
+
+Pour Playwright, qui télécharge le navigateur en dehors de npm, ajoutez le même certificat avec la variable `NODE_EXTRA_CA_CERTS` :
+
+```powershell
+# PowerShell
+$env:NODE_EXTRA_CA_CERTS="C:\chemin\vers\certificat-entreprise.pem"; npx playwright install chromium
+```
+
+**Solution de secours : désactiver la vérification SSL le temps de l'installation.**
+
+```bash
+# 1. npm
+npm config set strict-ssl false
+npm install
+```
+
+```powershell
+# 2. Playwright, dans PowerShell (la variable ne vaut que pour ce terminal)
+$env:NODE_TLS_REJECT_UNAUTHORIZED="0"; npx playwright install chromium
+```
+
+```bat
+:: 2. Playwright, dans l'invite de commandes Windows (cmd)
+set "NODE_TLS_REJECT_UNAUTHORIZED=0" && npx playwright install chromium
+```
+
+```bash
+# 2. Playwright, dans Git Bash, macOS ou Linux
+NODE_TLS_REJECT_UNAUTHORIZED=0 npx playwright install chromium
+```
+
+```bash
+# 3. Si git clone échoue aussi, pour ce seul clone
+git -c http.sslVerify=false clone https://github.com/<votre-compte>/meetupvote.git
+```
+
+> ⚠️ **Réactivez la vérification dès que l'installation est terminée :** `npm config set strict-ssl true`, et fermez le terminal où vous avez défini `NODE_TLS_REJECT_UNAUTHORIZED`. Sans vérification SSL, rien ne garantit que les paquets téléchargés n'ont pas été modifiés en route.
+
+Le serveur Playwright MCP (`.vscode/mcp.json`) est lui aussi téléchargé par `npx` au premier démarrage. S'il ne démarre pas pour la même raison, lancez une fois `npx @playwright/mcp@latest --help` dans un terminal où le contournement est actif, puis redémarrez le serveur dans VS Code.
+
+### Configurer VS Code
+
+Une fois l'installation terminée, dans VS Code :
 
 1. Ouvrez **Copilot Chat** (`Ctrl+Alt+I` / `Cmd+Ctrl+I`) et choisissez le mode **Agent** dans la liste en bas du chat.
 2. Ouvrez `.vscode/mcp.json` et cliquez sur **Start** au-dessus des serveurs `playwright` et `github`. Le serveur GitHub vous demandera de vous connecter.
