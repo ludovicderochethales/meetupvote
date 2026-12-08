@@ -28,6 +28,7 @@ Ouvrez ensuite <http://localhost:8080> dans votre navigateur.
 - **Trier** : les sujets sont classés du plus voté au moins voté.
 - **Mode organisatrice** : cochez « Je suis l'organisatrice » pour afficher les boutons « Clôturer le vote » et « Archiver ».
 - **Sujets archivés** : le bouton « Voir les archivés » affiche les sujets archivés, qui ne sont plus votables. « Désarchiver » les remet dans la liste.
+- **Exporter** : le bouton « Exporter » télécharge un fichier CSV `meetupvote-AAAA-MM-JJ.csv` avec les colonnes titre, auteur, thème et nombre de votes, du plus voté au moins voté. Le séparateur est « ; » pour s'ouvrir directement dans Excel en français.
 - **Thème sombre** : automatique, selon le réglage de votre système.
 
 ## Limites connues
