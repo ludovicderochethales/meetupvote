@@ -1,0 +1,463 @@
+/* Couleurs claires par défaut ; le mode sombre s'active automatiquement selon le système */
+:root {
+  color-scheme: light dark;
+  --color-bg: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-text: #1b1f2a;
+  --color-muted: #4b5263;
+  --color-primary: #5b3cc4;
+  --color-primary-dark: #4629a0;
+  --color-on-primary: #ffffff;
+  --color-border: #d9dce6;
+  --color-error: #b42318;
+  --color-badge-bg: #ebe5ff;
+  --color-badge-text: #3d2790;
+  --color-closed-bg: #e9ebf0;
+  --color-status: #4629a0;
+  --color-focus: #c25e00;
+  --color-chip-bg: #ffffff;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(27, 31, 42, 0.08);
+}
+
+/* Mode sombre automatique : contrastes WCAG AA conservés (texte normal >= 4.5:1) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #12141c;
+    --color-surface: #1c1f2b;
+    --color-text: #eceef5;
+    --color-muted: #b5bccb;
+    --color-primary: #b9a6ff;
+    --color-primary-dark: #d4c7ff;
+    --color-on-primary: #1a1433;
+    --color-border: #3a3f52;
+    --color-error: #ff8a80;
+    --color-badge-bg: #2d2650;
+    --color-badge-text: #d9ccff;
+    --color-closed-bg: #262a36;
+    --color-status: #d4c7ff;
+    --color-focus: #ffb74d;
+    --color-chip-bg: #1c1f2b;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Conteneur centré, pleine largeur sur mobile */
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* En-tête : titre à gauche, bouton « Proposer » à droite */
+.site-header {
+  background: linear-gradient(135deg, #4629a0, #3b4fb0);
+  color: #ffffff;
+  padding: 24px 0 12px;
+}
+
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-header h1 {
+  margin: 0 0 4px;
+  font-size: 2rem;
+}
+
+.tagline {
+  margin: 0 0 8px;
+  max-width: 46ch;
+}
+
+main {
+  padding-top: 20px;
+  padding-bottom: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+/* Lien d'évitement pour le clavier : visible uniquement au focus */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Contour blanc dans l'en-tête violet : l'orange n'y est pas assez contrasté */
+.site-header :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Contour visible sur tous les éléments interactifs */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.organizer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.organizer-toggle input {
+  width: 20px;
+  height: 20px;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-light {
+  background: #ffffff;
+  color: #4629a0;
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  background: var(--color-closed-bg);
+  color: var(--color-muted);
+  border-color: transparent;
+}
+
+/* Filtres par thème : boutons-puces */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.filters-label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-chip-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.sort-label {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-status);
+}
+
+/* Liste des sujets : une carte par sujet, bouton de vote à droite */
+.topic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.topic-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.topic-card.is-closed {
+  background: var(--color-closed-bg);
+  box-shadow: none;
+}
+
+.topic-info {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.topic-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  font-weight: 600;
+}
+
+.topic-admin {
+  margin-top: 4px;
+}
+
+/* Bouton de vote « ▲ 42 » : grande zone tactile */
+.vote-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 72px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--color-primary-dark);
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.vote-box:hover:not(:disabled):not(.is-voted) {
+  background: var(--color-badge-bg);
+}
+
+.vote-arrow {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.vote-count {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Vote déjà exprimé : bouton inactif mais lisible, avec le libellé « Déjà voté » */
+.vote-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.vote-box:disabled,
+.vote-box.is-voted {
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  border-color: var(--color-primary);
+  cursor: default;
+}
+
+.vote-box.is-closed-vote:disabled {
+  background: var(--color-closed-bg);
+  color: var(--color-muted);
+  border-color: var(--color-border);
+}
+
+/* Animation au vote : rebond du bouton et « +1 » qui s'envole */
+@keyframes vote-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes vote-plus {
+  0% { opacity: 0; transform: translate(-50%, 0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -34px); }
+}
+
+.vote-box.just-voted {
+  animation: vote-pop 450ms ease-out;
+}
+
+.vote-plus {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  pointer-events: none;
+  animation: vote-plus 800ms ease-out forwards;
+}
+
+/* Boîte de dialogue « Proposer un sujet » */
+.proposal-dialog {
+  width: min(92vw, 460px);
+  padding: 20px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.proposal-dialog::backdrop {
+  background: rgba(10, 12, 20, 0.55);
+}
+
+.proposal-dialog h2 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--color-primary);
+}
+
+.field-error {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-footer {
+  padding: 16px 0 32px;
+  color: var(--color-muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Respect des préférences d'animation : pas de rebond ni de « +1 » animé */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

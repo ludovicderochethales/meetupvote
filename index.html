@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MeetupVote : proposez et votez pour les sujets des prochains meetups de la Communauté IA Grenoble.">
+  <title>MeetupVote</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <div>
+        <h1>MeetupVote</h1>
+        <p class="tagline">Proposez et votez pour les sujets des prochains meetups de la Communauté IA Grenoble.</p>
+      </div>
+      <button type="button" id="open-proposal" class="btn btn-light">+ Proposer</button>
+    </div>
+    <div class="container">
+      <label class="organizer-toggle">
+        <input type="checkbox" id="organizer-toggle">
+        <span>Je suis l'organisatrice</span>
+      </label>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <section class="filters" aria-labelledby="titre-filtres">
+      <h2 id="titre-filtres" class="filters-label">Thèmes :</h2>
+      <div class="chip-group" role="group" aria-labelledby="titre-filtres">
+        <button type="button" class="chip" data-theme="" aria-pressed="true">Tous</button>
+        <button type="button" class="chip" data-theme="Dev" aria-pressed="false">Dev</button>
+        <button type="button" class="chip" data-theme="Test" aria-pressed="false">Test</button>
+        <button type="button" class="chip" data-theme="UX" aria-pressed="false">UX</button>
+        <button type="button" class="chip" data-theme="Data" aria-pressed="false">Data</button>
+      </div>
+      <button type="button" id="toggle-archived" class="chip" aria-pressed="false">Voir les archivés</button>
+    </section>
+      <h2 id="titre-liste" class="sort-label">Triés par votes ↓</h2>
+      <p class="hint">Votre vote est anonyme : aucun nom n'est associé.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <ol id="topic-list" class="topic-list"></ol>
+      <p id="empty-message" class="hint" hidden>Aucun sujet pour le moment.</p>
+    </section>
+  </main>
+
+  <dialog id="dialog-proposal" class="proposal-dialog" aria-labelledby="titre-proposer">
+    <h2 id="titre-proposer">Proposer un sujet</h2>
+    <form id="form-proposal" novalidate>
+      <div class="field">
+        <label for="proposal-title">Titre du sujet</label>
+        <input id="proposal-title" name="title" type="text" required
+               aria-describedby="proposal-title-hint proposal-title-error">
+        <p id="proposal-title-hint" class="hint">120 caractères maximum.</p>
+        <p id="proposal-title-error" class="field-error" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="proposal-theme">Thème</label>
+        <select id="proposal-theme" name="theme">
+          <option value="Dev">Dev</option>
+          <option value="Test">Test</option>
+          <option value="UX">UX</option>
+          <option value="Data">Data</option>
+        </select>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="close-proposal" class="btn btn-secondary">Annuler</button>
+        <button type="submit" class="btn btn-primary">Proposer le sujet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Communauté IA Grenoble · MeetupVote</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+// Données de démonstration : 8 sujets autour de l'IA pour remplir l'appli au premier lancement
+// Les thèmes correspondent aux filtres de l'interface : Dev, Test, UX, Data
+export const DEMO_TOPICS = [
+  {
+    id: 'demo-1',
+    title: 'Quand l\'IA générative remplace-t-elle nos tests unitaires ?',
+    theme: 'Test',
+    votes: 12,
+    closed: false,
+    createdAt: '2026-11-01T09:00:00.000Z',
+  },
+  {
+    id: 'demo-2',
+    title: 'RAG en production : pièges et bonnes pratiques',
+    theme: 'Dev',
+    votes: 9,
+    closed: false,
+    createdAt: '2026-11-02T09:00:00.000Z',
+  },
+  {
+    id: 'demo-3',
+    title: 'Évaluer un LLM avec des jeux de données maison',
+    theme: 'Data',
+    votes: 7,
+    closed: false,
+    createdAt: '2026-11-03T09:00:00.000Z',
+  },
+  {
+    id: 'demo-4',
+    title: 'Agents IA : orchestrer des outils sans perdre le contrôle',
+    theme: 'Dev',
+    votes: 15,
+    closed: false,
+    createdAt: '2026-11-04T09:00:00.000Z',
+  },
+  {
+    id: 'demo-5',
+    title: 'Concevoir des interfaces conversationnelles accessibles',
+    theme: 'UX',
+    votes: 5,
+    closed: false,
+    createdAt: '2026-11-05T09:00:00.000Z',
+  },
+  {
+    id: 'demo-6',
+    title: 'Prompt engineering ou fine-tuning : faut-il choisir ?',
+    theme: 'Dev',
+    votes: 11,
+    closed: false,
+    createdAt: '2026-11-06T09:00:00.000Z',
+  },
+  {
+    id: 'demo-7',
+    title: 'Détecter les hallucinations dans un chatbot métier',
+    theme: 'Test',
+    votes: 8,
+    closed: false,
+    createdAt: '2026-11-07T09:00:00.000Z',
+  },
+  {
+    id: 'demo-8',
+    title: 'Modèles open source en local : tour d\'horizon',
+    theme: 'Data',
+    votes: 4,
+    closed: false,
+    createdAt: '2026-11-08T09:00:00.000Z',
+  },
+];
