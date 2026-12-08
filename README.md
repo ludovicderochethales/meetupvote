@@ -20,7 +20,7 @@ Chaque exercice peut se faire seul, mais ils s'enchaînent : faites-les dans l'o
 - **VS Code** à jour, avec l'extension **GitHub Copilot** (Copilot Chat inclus).
 - Un abonnement Copilot. L'exercice 4 (Copilot coding agent) demande **Copilot Pro, Pro+, Business ou Enterprise**, avec le coding agent activé sur votre dépôt.
 - **Node.js 20 ou plus récent** (pour le serveur local et Playwright).
-- Git, et ce dépôt copié dans **votre propre compte GitHub** (avec « Use this template » ou un fork).
+- Git, et ce dépôt copié dans **votre propre compte GitHub** : **[👉 créer ma copie du dépôt](https://github.com/new?template_name=meetupvote&template_owner=ludovicderochethales)** (ou bouton « Use this template » en haut de cette page). Une copie personnelle est indispensable pour l'exercice 4, qui assigne une issue à Copilot.
 
 ## Installation (5 minutes)
 
@@ -267,7 +267,7 @@ L'agent ne donne jamais deux fois exactement le même résultat : c'est normal. 
 
 ## Votre défi
 
-Refaites un de ces exercices sur **un vrai sujet de votre travail**, en 30 minutes, et partagez le résultat sur le canal Teams [TSN-FR-Communauté IA Grenoble](https://teams.microsoft.com/l/team/19%3ANsI3fq66GVu8THeR59RSoliewQNdLepEeLgUrjaaTtM1%40thread.tacv2/conversations?groupId=6f778ce3-3559-4e30-80bf-7350cc0c4866&tenantId=6e603289-5e46-4e26-ac7c-03a85420a9a5).
+Commencez par **[créer votre copie du dépôt](https://github.com/new?template_name=meetupvote&template_owner=ludovicderochethales)**, faites les exercices, puis refaites-en un sur **un vrai sujet de votre travail**, en 30 minutes, et partagez le résultat sur le canal Teams [TSN-FR-Communauté IA Grenoble](https://teams.microsoft.com/l/team/19%3ANsI3fq66GVu8THeR59RSoliewQNdLepEeLgUrjaaTtM1%40thread.tacv2/conversations?groupId=6f778ce3-3559-4e30-80bf-7350cc0c4866&tenantId=6e603289-5e46-4e26-ac7c-03a85420a9a5).
 
 ## Contenu du dépôt
 
