@@ -32,6 +32,30 @@ npx playwright install chromium
 code .
 ```
 
+### Vous avez reçu l'atelier sous forme d'archive (.zip) ?
+
+Pas besoin de copier le dépôt sur GitHub pour les exercices 1 à 3 : dézippez l'archive, puis dans le dossier `meetupvote` :
+
+```bash
+git init -b main
+git add -A
+git commit -m "Point de départ de l'atelier"
+npm install
+npx playwright install chromium
+code .
+```
+
+Le `git init` vous permet de faire un commit après chaque exercice et de revenir en arrière si besoin.
+
+Pour l'exercice 4, il faut un dépôt sur GitHub, puisque l'issue est assignée à Copilot sur GitHub. Créez un dépôt **vide** dans votre compte (sans README), puis :
+
+```bash
+git remote add origin https://github.com/<votre-compte>/meetupvote.git
+git push -u origin main
+```
+
+Sans compte GitHub ou sans abonnement Copilot compatible, vous pouvez quand même faire la partie reporting de l'exercice 4 (`/4-sprint-review`).
+
 ### Erreur de certificat SSL derrière un proxy d'entreprise
 
 Si `npm install` ou `npx playwright install` échoue avec une erreur comme `SELF_SIGNED_CERT_IN_CHAIN`, `UNABLE_TO_GET_ISSUER_CERT_LOCALLY` ou `unable to verify the first certificate`, c'est en général le proxy de l'entreprise qui inspecte le trafic.
